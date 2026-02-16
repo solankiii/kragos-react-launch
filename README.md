@@ -1,73 +1,69 @@
-# Welcome to your Lovable project
+# Kragos Technologies — Website
 
-## Project info
+## Tech Stack
+- React + Vite + TypeScript
+- Tailwind CSS + shadcn/ui
+- Framer Motion for animations
+- Swiper.js for carousels
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+---
 
-## How can I edit this code?
+## 🎬 How to Replace the Hero Video
 
-There are several ways of editing your application.
+1. Place your MP4 file in `src/assets/` (e.g., `src/assets/hero-video.mp4`)
+2. In each page file, update the `HeroVideo` component's `videoSrc` prop:
+   ```tsx
+   import heroVideo from "@/assets/hero-video.mp4";
+   <HeroVideo videoSrc={heroVideo} posterSrc={heroBg} ... />
+   ```
+3. The `posterSrc` is a fallback image shown while video loads.
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 📝 How the Client Edits Content (No Code Changes)
 
-Changes made via Lovable will be committed automatically to this repo.
+All website content is stored in **JSON files** under `public/content/`:
 
-**Use your preferred IDE**
+| File | What it controls |
+|------|-----------------|
+| `public/content/home.json` | Home page hero, stats, services, why-choose |
+| `public/content/about.json` | About page hero, intro, mission/vision/values |
+| `public/content/contact.json` | Contact page hero text |
+| `public/content/products.json` | All product names, descriptions, features |
+| `public/content/testimonials.json` | Testimonials carousel items |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### To edit text:
+1. Open the JSON file in any text editor
+2. Change the text values (keep quotes intact)
+3. Save and redeploy
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### To add/remove a testimonial:
+1. Open `public/content/testimonials.json`
+2. Add or remove an object with: `name`, `title`, `company`, `videoUrl`, `thumbnailUrl`, `quote`
+3. For video testimonials, provide a YouTube/Vimeo embed URL in `videoUrl` and a thumbnail image URL in `thumbnailUrl`
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## 📦 Where Product Content Lives
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+- **Product list + details:** `src/data/siteData.ts` → `products` array
+- **Product features:** `src/pages/ProductPage.tsx` → `productFeatures` object
+- **JSON mirror:** `public/content/products.json`
 
-# Step 3: Install the necessary dependencies.
-npm i
+Product pages are at `/products/[slug]` (e.g., `/products/kragos-erp`).
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+---
 
-**Edit a file directly in GitHub**
+## 🧩 Key Components
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Component | Path | Purpose |
+|-----------|------|---------|
+| `HeroVideo` | `src/components/shared/HeroVideo.tsx` | Reusable video hero with parallax |
+| `AnimatedHeading` | `src/components/shared/AnimatedHeading.tsx` | Heading animations (slideUp, slideLeft, fadeIn, staggerWords) |
+| `StatsCounter` | `src/components/shared/StatsCounter.tsx` | Count-up animation for stats |
+| `TestimonialsCarousel` | `src/components/shared/TestimonialsCarousel.tsx` | Swiper carousel + video modal |
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Deployment
+Open [Lovable](https://lovable.dev) and click Share → Publish.

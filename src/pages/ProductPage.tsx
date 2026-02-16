@@ -1,9 +1,12 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
+import HeroVideo from "@/components/shared/HeroVideo";
+import AnimatedHeading from "@/components/shared/AnimatedHeading";
 import { products } from "@/data/siteData";
-import { GraduationCap, BarChart3, UserCheck, Building2, BookOpen, Hotel, ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { GraduationCap, BarChart3, UserCheck, Building2, BookOpen, Hotel, ArrowRight, CheckCircle2 } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const iconMap: Record<string, React.ElementType> = { GraduationCap, BarChart3, UserCheck, Building2, BookOpen, Hotel };
 
@@ -18,6 +21,7 @@ const productFeatures: Record<string, string[]> = {
 
 const ProductPage = () => {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const product = products.find((p) => p.slug === slug);
 
   if (!product) {
@@ -25,7 +29,7 @@ const ProductPage = () => {
       <Layout>
         <div className="section-padding text-center">
           <h1 className="font-heading text-3xl font-bold text-foreground">Product not found</h1>
-          <Link to="/" className="mt-4 inline-flex items-center gap-2 text-primary font-medium"><ArrowLeft className="w-4 h-4" /> Back to Home</Link>
+          <Link to="/" className="mt-4 inline-flex items-center gap-2 text-primary font-medium">Back to Home</Link>
         </div>
       </Layout>
     );
@@ -42,48 +46,102 @@ const ProductPage = () => {
         <link rel="canonical" href={`https://www.kragos.com/products/${product.slug}`} />
       </Helmet>
       <Layout>
-        <section className="section-padding bg-navy">
-          <div className="container mx-auto">
-            <Link to="/" className="inline-flex items-center gap-1.5 text-secondary/50 text-sm hover:text-primary transition-colors mb-8">
-              <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
-            </Link>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-              <div className="w-14 h-14 rounded-xl bg-primary/15 flex items-center justify-center mb-6">
-                <Icon className="w-7 h-7 text-primary" />
-              </div>
-              <h1 className="font-heading text-4xl md:text-5xl font-bold text-secondary leading-tight">{product.name}</h1>
-              <p className="mt-2 text-xl text-primary font-medium">{product.tagline}</p>
-              <p className="mt-4 text-secondary/60 text-lg leading-relaxed">{product.description}</p>
-              <Link to="/contact" className="mt-8 inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
-                Request a Demo <ArrowRight className="w-4 h-4" />
-              </Link>
-            </motion.div>
-          </div>
-        </section>
+        <HeroVideo
+          posterSrc={heroBg}
+          title={product.name}
+          subtitle={product.description}
+          label={product.tagline}
+          overlayOpacity={0.85}
+        >
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity"
+          >
+            Request a Demo <ArrowRight className="w-4 h-4" />
+          </Link>
+        </HeroVideo>
 
-        {features.length > 0 && (
-          <section className="section-padding bg-background">
-            <div className="container mx-auto max-w-4xl">
-              <h2 className="font-heading text-3xl font-bold text-foreground text-center mb-12">Key Features</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {features.map((f, i) => (
-                  <motion.div key={f} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="flex gap-3 items-start p-4 rounded-lg bg-card border border-border">
-                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                    <span className="text-sm text-card-foreground">{f}</span>
-                  </motion.div>
-                ))}
+        {/* Main content with sidebar */}
+        <section className="section-padding bg-background">
+          <div className="container mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
+              {/* Left sidebar - product nav */}
+              <aside className="lg:col-span-1">
+                <div className="sticky top-24">
+                  <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+                    Our Products
+                  </h3>
+                  <nav className="space-y-1" aria-label="Products">
+                    {products.map((p) => {
+                      const PIcon = iconMap[p.icon] || BarChart3;
+                      const isActive = p.slug === slug;
+                      return (
+                        <button
+                          key={p.slug}
+                          onClick={() => navigate(`/products/${p.slug}`)}
+                          className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left text-sm font-medium transition-all ${
+                            isActive
+                              ? "bg-primary/10 text-primary border border-primary/20"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          }`}
+                          aria-current={isActive ? "page" : undefined}
+                        >
+                          <PIcon className="w-4 h-4 shrink-0" />
+                          <span>{p.name}</span>
+                        </button>
+                      );
+                    })}
+                  </nav>
+                </div>
+              </aside>
+
+              {/* Right content */}
+              <div className="lg:col-span-3">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-14 h-14 rounded-xl bg-primary/15 flex items-center justify-center">
+                    <Icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <div>
+                    <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">{product.name}</h2>
+                    <p className="text-primary font-medium text-sm">{product.tagline}</p>
+                  </div>
+                </div>
+
+                <p className="text-muted-foreground leading-relaxed mb-10">{product.description}</p>
+
+                {features.length > 0 && (
+                  <>
+                    <AnimatedHeading variant="slideUp" as="h3" className="font-heading text-xl font-bold text-foreground mb-6">
+                      Key Features
+                    </AnimatedHeading>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                      {features.map((f, i) => (
+                        <motion.div
+                          key={f}
+                          initial={{ opacity: 0, y: 15 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: i * 0.06 }}
+                          className="flex gap-3 items-start p-4 rounded-lg bg-card border border-border"
+                        >
+                          <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                          <span className="text-sm text-card-foreground">{f}</span>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {/* CTA */}
+                <div className="p-8 rounded-xl bg-muted/50 border border-border text-center">
+                  <h3 className="font-heading text-xl font-bold text-foreground mb-2">Interested in {product.name}?</h3>
+                  <p className="text-muted-foreground mb-6 text-sm">Get in touch with our team for a personalized demo and pricing.</p>
+                  <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
+                    Contact Us <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
             </div>
-          </section>
-        )}
-
-        <section className="section-padding bg-muted/50">
-          <div className="container mx-auto text-center">
-            <h2 className="font-heading text-3xl font-bold text-foreground mb-4">Interested in {product.name}?</h2>
-            <p className="text-muted-foreground mb-8">Get in touch with our team for a personalized demo and pricing.</p>
-            <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity">
-              Contact Us <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </section>
       </Layout>
