@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Kragos EduMart",
+    "slug": "kragos-edumart",
+    "tagline": "A private e-commerce platform for schools and vendors.",
+    "description": "Your One-Stop Shop for School Supplies. Launched in collaboration with Times of India, EduMart is India's first school supplies app connecting schools, parents, and vendors on a single platform.",
+    "icon": "GraduationCap",
+    "features": ["Private e-commerce for schools", "Parent-vendor direct connection", "Uniform, stationery & book ordering", "School-branded storefront", "Order tracking & delivery management", "Launched with Times of India"]
+  },
+  {
+    "name": "Kragos ERP",
+    "slug": "kragos-erp",
+    "tagline": "A cloud-based retail POS for small businesses.",
+    "description": "Streamlining Your Enterprise Operations with a comprehensive, cloud-based ERP solution. From inventory management to financial reporting, Kragos ERP centralizes your business processes.",
+    "icon": "BarChart3",
+    "features": ["Cloud-based POS", "Inventory management", "Financial reporting & accounting", "Multi-branch support", "Real-time dashboards", "Role-based access control"]
+  },
+  {
+    "name": "Kragos CRM",
+    "slug": "kragos-crm",
+    "tagline": "Customizable CRM for lead tracking and customer management.",
+    "description": "Cultivating Customer Relationships for Growth. Our CRM helps businesses track leads, manage customer interactions, and drive sales with intelligent automation.",
+    "icon": "UserCheck",
+    "features": ["Lead tracking & pipeline management", "Customer interaction history", "Automated follow-ups", "Sales analytics & reporting", "Email integration", "Customizable workflows"]
+  },
+  {
+    "name": "Kragos Neighbourly",
+    "slug": "kragos-neighbourly",
+    "tagline": "Smart living, simplified society management.",
+    "description": "Comprehensive management for townships and societies. Smart visitor management for secure, real-time entry and exit notifications. Streamline your gate security with intelligent access solutions.",
+    "icon": "Building2",
+    "features": ["Visitor management & gate security", "Real-time entry/exit notifications", "Society billing & accounting", "Complaint management", "Amenity booking", "Communication broadcasts"]
+  },
+  {
+    "name": "Kragos CampusSoft",
+    "slug": "kragos-campussoft",
+    "tagline": "A comprehensive school ERP for academic management.",
+    "description": "Complete School ERP & Library Management system. CampusSoft handles admissions, attendance, grading, timetables, and parent communication — all in one integrated platform.",
+    "icon": "BookOpen",
+    "features": ["Admissions management", "Attendance tracking", "Gradebook & report cards", "Timetable scheduling", "Parent communication portal", "Library management system"]
+  },
+  {
+    "name": "Kragos Hospitality",
+    "slug": "kragos-hospitality",
+    "tagline": "Your central command for seamless hotel operations.",
+    "description": "Software to optimize hotel management and guest satisfaction. From front desk to housekeeping, our hospitality suite streamlines every aspect of hotel operations.",
+    "icon": "Hotel",
+    "features": ["Front desk management", "Room booking & availability", "Housekeeping tracking", "Guest profile management", "Billing & invoicing", "Multi-property support"]
+  }
+]

@@ -1,9 +1,12 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
+import HeroVideo from "@/components/shared/HeroVideo";
+import AnimatedHeading from "@/components/shared/AnimatedHeading";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { companyInfo, team, achievements, industries } from "@/data/siteData";
 import { Target, Eye, Heart, Award, Globe, User } from "lucide-react";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const About = () => (
   <>
@@ -13,22 +16,26 @@ const About = () => (
       <link rel="canonical" href="https://www.kragos.com/about" />
     </Helmet>
     <Layout>
-      {/* Hero */}
-      <section className="section-padding bg-navy">
-        <div className="container mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-            <span className="text-primary text-sm font-semibold uppercase tracking-[0.2em]">About Us</span>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-secondary mt-3 leading-tight">
-              Partner in Growth Stories <span className="text-gradient-orange">Since 2005</span>
-            </h1>
-            <p className="mt-6 text-lg text-secondary/60 leading-relaxed">{companyInfo.intro}</p>
-            <p className="mt-4 text-base text-secondary/50 leading-relaxed">{companyInfo.aboutLong}</p>
-          </motion.div>
+      <HeroVideo
+        posterSrc={heroBg}
+        title='Partner in Growth Stories <span class="text-gradient-orange">Since 2005</span>'
+        subtitle={companyInfo.intro}
+        label="About Us"
+        overlayOpacity={0.8}
+      />
+
+      {/* Intro */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto max-w-3xl">
+          <AnimatedHeading variant="slideUp" as="h2" className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6 text-center">
+            Our Story
+          </AnimatedHeading>
+          <p className="text-muted-foreground leading-relaxed text-center">{companyInfo.aboutLong}</p>
         </div>
       </section>
 
       {/* Mission / Vision / Values */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted/50">
         <div className="container mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
@@ -47,7 +54,7 @@ const About = () => (
       </section>
 
       {/* Founder */}
-      <section className="section-padding bg-muted/50">
+      <section className="section-padding bg-background">
         <div className="container mx-auto max-w-4xl">
           <SectionHeading label="Leadership" title="The Visionary at the Helm" />
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-card rounded-xl border border-border p-8 md:flex gap-8 items-start">
@@ -69,7 +76,7 @@ const About = () => (
       </section>
 
       {/* Team */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted/50">
         <div className="container mx-auto">
           <SectionHeading label="Team" title="Our Core Leadership" />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
@@ -92,9 +99,9 @@ const About = () => (
           <SectionHeading label="Achievements" title="Milestones & Recognition" light />
           <div className="space-y-4">
             {achievements.map((a, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="flex gap-4 items-start p-4 rounded-lg bg-secondary/5 border border-secondary/10">
+              <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="flex gap-4 items-start p-4 rounded-lg bg-white/5 border border-white/10">
                 <Award className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <p className="text-sm text-secondary/70">{a}</p>
+                <p className="text-sm text-white/70">{a}</p>
               </motion.div>
             ))}
           </div>

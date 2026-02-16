@@ -2,9 +2,11 @@ import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
+import HeroVideo from "@/components/shared/HeroVideo";
 import { companyInfo } from "@/data/siteData";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -13,9 +15,8 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.honeypot) return; // spam bot
+    if (form.honeypot) return;
     setLoading(true);
-    // Simulate submission — connect to backend later
     setTimeout(() => {
       toast({ title: "Message Sent!", description: "We'll get back to you within 24 hours." });
       setForm({ name: "", email: "", phone: "", company: "", message: "", honeypot: "" });
@@ -33,26 +34,20 @@ const Contact = () => {
         <link rel="canonical" href="https://www.kragos.com/contact" />
       </Helmet>
       <Layout>
-        <section className="section-padding bg-navy">
-          <div className="container mx-auto">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-2xl">
-              <span className="text-primary text-sm font-semibold uppercase tracking-[0.2em]">Contact Us</span>
-              <h1 className="font-heading text-4xl md:text-5xl font-bold text-secondary mt-3">
-                Let's Build Something <span className="text-gradient-orange">Great Together</span>
-              </h1>
-              <p className="mt-4 text-secondary/60">Have a question or project in mind? Reach out — we're here to help.</p>
-            </motion.div>
-          </div>
-        </section>
+        <HeroVideo
+          posterSrc={heroBg}
+          title={'Let\u2019s Build Something <span class="text-gradient-orange">Great Together</span>'}
+          subtitle="Have a question or project in mind? Reach out — we're here to help."
+          label="Contact Us"
+          overlayOpacity={0.8}
+        />
 
         <section className="section-padding bg-background">
           <div className="container mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
-              {/* Form */}
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-3">
                 <h2 className="font-heading text-2xl font-bold text-foreground mb-6">Send us a message</h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Honeypot */}
                   <input type="text" name="honeypot" value={form.honeypot} onChange={(e) => setForm({ ...form, honeypot: e.target.value })} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input type="text" placeholder="Full Name *" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} maxLength={100} />
@@ -63,33 +58,24 @@ const Contact = () => {
                     <input type="text" placeholder="Company Name" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className={inputClass} maxLength={100} />
                   </div>
                   <textarea placeholder="Your Message *" required rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className={`${inputClass} resize-none`} maxLength={2000} />
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50"
-                  >
+                  <button type="submit" disabled={loading} className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50">
                     {loading ? "Sending..." : "Send Message"} <Send className="w-4 h-4" />
                   </button>
                 </form>
               </motion.div>
 
-              {/* Contact Info */}
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="lg:col-span-2 space-y-8">
                 <h2 className="font-heading text-2xl font-bold text-foreground mb-6">Get in touch</h2>
                 <div className="space-y-6">
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Phone className="w-5 h-5 text-primary" />
-                    </div>
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center"><Phone className="w-5 h-5 text-primary" /></div>
                     <div>
                       <p className="text-sm font-semibold text-foreground">Phone</p>
                       <a href={`tel:${companyInfo.phone}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">{companyInfo.phone}</a>
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Mail className="w-5 h-5 text-primary" />
-                    </div>
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center"><Mail className="w-5 h-5 text-primary" /></div>
                     <div>
                       <p className="text-sm font-semibold text-foreground">Email</p>
                       <a href={`mailto:${companyInfo.email}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">{companyInfo.email}</a>
@@ -97,9 +83,7 @@ const Contact = () => {
                   </div>
                   {companyInfo.offices.map((o) => (
                     <div key={o.city} className="flex gap-4">
-                      <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <MapPin className="w-5 h-5 text-primary" />
-                      </div>
+                      <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center"><MapPin className="w-5 h-5 text-primary" /></div>
                       <div>
                         <p className="text-sm font-semibold text-foreground">{o.city}</p>
                         <p className="text-sm text-muted-foreground">{o.address}</p>

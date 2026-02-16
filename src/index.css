@@ -105,3 +105,21 @@
     @apply py-20 md:py-28 px-4 md:px-8;
   }
 }
+
+/* Swiper custom overrides */
+.testimonials-swiper .swiper-button-next,
+.testimonials-swiper .swiper-button-prev {
+  color: hsl(var(--primary));
+  width: 36px;
+  height: 36px;
+}
+.testimonials-swiper .swiper-button-next::after,
+.testimonials-swiper .swiper-button-prev::after {
+  font-size: 16px;
+}
+.testimonials-swiper .swiper-pagination-bullet {
+  background: hsl(var(--primary));
+}
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: hsl(var(--primary));
+}

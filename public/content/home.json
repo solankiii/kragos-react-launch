@@ -1,0 +1,27 @@
+{
+  "hero": {
+    "label": "Since 2005 — 12 Countries — 500+ Clients",
+    "title": "Smart ERP, Web <span class=\"text-gradient-orange\">& App Solutions</span>",
+    "subtitle": "From software development to custom web and app design, we bring innovation, speed, and zero fuss to every project.",
+    "videoSrc": "",
+    "posterSrc": ""
+  },
+  "stats": [
+    { "value": "500+", "label": "Clients" },
+    { "value": "1800+", "label": "Projects" },
+    { "value": "50K+", "label": "Users" },
+    { "value": "40+", "label": "Apps" }
+  ],
+  "services": [
+    { "title": "ERP Development", "description": "Custom ERP systems designed to streamline operations and improve business efficiency.", "icon": "Settings" },
+    { "title": "App Development", "description": "User-friendly Android and iOS apps designed to stand out in a crowded market.", "icon": "Smartphone" },
+    { "title": "Website & Software Development", "description": "Custom websites and software that blend your processes with intuitive, high-impact UI.", "icon": "Monitor" },
+    { "title": "Consulting", "description": "Expert guidance on digital transformation, software adoption, and system migration.", "icon": "Users" }
+  ],
+  "whyChoose": [
+    { "title": "20+ Years of Expertise", "description": "Proven track record in delivering scalable and secure tech solutions across industries since 2005." },
+    { "title": "End-to-End Services", "description": "From ERP to web and app development, we handle everything under one roof." },
+    { "title": "Quick Turnaround", "description": "Agile processes ensure timely execution without compromising on quality." },
+    { "title": "Custom-Built Solutions", "description": "Tailored software designed to meet your unique business requirements." }
+  ]
+}
