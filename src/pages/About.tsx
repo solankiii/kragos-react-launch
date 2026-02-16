@@ -1,6 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
+import HeroVideo from "@/components/HeroVideo";
+import AnimatedHeading from "@/components/AnimatedHeading";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { companyInfo, team, achievements, industries } from "@/data/siteData";
 import { Target, Eye, Heart, Award, Globe, User } from "lucide-react";
@@ -13,19 +15,38 @@ const About = () => (
       <link rel="canonical" href="https://www.kragos.com/about" />
     </Helmet>
     <Layout>
-      {/* Hero */}
-      <section className="section-padding bg-navy">
-        <div className="container mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-            <span className="text-primary text-sm font-semibold uppercase tracking-[0.2em]">About Us</span>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-secondary mt-3 leading-tight">
-              Partner in Growth Stories <span className="text-gradient-orange">Since 2005</span>
-            </h1>
-            <p className="mt-6 text-lg text-secondary/60 leading-relaxed">{companyInfo.intro}</p>
-            <p className="mt-4 text-base text-secondary/50 leading-relaxed">{companyInfo.aboutLong}</p>
-          </motion.div>
-        </div>
-      </section>
+      {/* Hero with video */}
+      <HeroVideo overlayOpacity={0.5}>
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-primary text-sm font-semibold uppercase tracking-[0.2em]"
+        >
+          About Us
+        </motion.span>
+        <AnimatedHeading
+          as="h1"
+          variant="slideUp"
+          text="Partner in Growth Stories Since 2005"
+          className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-secondary mt-3 leading-tight"
+        />
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-6 text-lg text-secondary/60 leading-relaxed"
+        >
+          {companyInfo.intro}
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mt-4 text-base text-secondary/50 leading-relaxed"
+        >
+          {companyInfo.aboutLong}
+        </motion.p>
+      </HeroVideo>
 
       {/* Mission / Vision / Values */}
       <section className="section-padding bg-background">
